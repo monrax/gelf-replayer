@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gelf-replayer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gelf-replayer
+  template:
+    metadata:
+      labels:
+        app: gelf-replayer
+    spec:
+      containers:
+        - name: gelf-replayer
+          image: monrax/gelf-replayer:1.1.0
+          args:
+            - server
+            - --tcp
+            - --udp
+          ports:
+            - containerPort: 12201
+              protocol: TCP
+            - containerPort: 12201
+              protocol: UDP
