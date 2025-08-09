@@ -6,7 +6,8 @@ COPY go.mod go.sum ./
 RUN go mod download && go mod verify
 
 COPY ./*.go ./
-RUN go build -o gelf-replayer
+ARG TARGETOS TARGETARCH
+RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build -o gelf-replayer
 
 FROM alpine:3.19.0
 
